@@ -1,32 +1,27 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FaGithub,
   FaLinkedin,
   FaWhatsapp,
   FaEnvelope,
-  FaPhone,
   FaArrowRight,
   FaCopy,
   FaCheck,
   FaCode,
   FaBriefcase,
-  FaGraduationCap,
   FaSun,
   FaMoon,
   FaBars,
   FaTimes,
-  FaTerminal,
   FaLayerGroup,
   FaServer,
   FaDatabase,
   FaMapMarkerAlt,
-  FaRocket,
-  FaBoxOpen,
   FaArrowUp,
   FaPaperPlane,
-  FaSearch,
   FaExternalLinkAlt,
   FaHeart,
+  FaBoxOpen,
 } from "react-icons/fa";
 import {
   SiReact,
@@ -53,29 +48,54 @@ import locationImg from "./assets/locationfetch.png";
 import "./App.css";
 
 /* ==========================================================================
-   DATA DEFINITIONS
+   PORTFOLIO DATA
    ========================================================================== */
-const profile = {
+const PROFILE = {
   name: "Anuj Kattel",
-  title: "Full Stack Developer & Founder",
+  shortRole: "Full Stack Developer",
+  title: "Full Stack Developer & Co-founder",
   email: "anujkattel62@gmail.com",
   phone: "+977 9825995421",
-  location: "Jhapa, Nepal (Open for Remote Worldwide)",
+  location: "Jhapa, Nepal • Remote Worldwide",
   github: "https://github.com/anujsmit",
   linkedin: "https://linkedin.com/in/anujkattel",
   whatsapp:
     "https://wa.me/9779825995421?text=Hi%20Anuj,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20collaborate!",
-  bio: "Full Stack Engineer and startup co-founder passionate about building scalable web platforms, robust microservices, cross-platform mobile apps, and high-performance digital experiences with clean architecture.",
+  bio: "Full Stack Engineer and startup co-founder building scalable web platforms, Node.js microservices, and cross-platform mobile apps with clean, maintainable architecture.",
 };
 
-const statsData = [
-  { value: "4+", label: "Years Experience", detail: "Full stack production engineering", icon: <FaBriefcase /> },
-  { value: "20+", label: "Shipped Projects", detail: "Web apps, APIs, mobile & npm tools", icon: <FaCode /> },
-  { value: "10k+", label: "Active Users", detail: "Impacted across ServeX & digital tools", icon: <FaRocket /> },
-  { value: "100%", label: "Client Satisfaction", detail: "On-time delivery & clean architecture", icon: <FaCheck /> },
+const ROLES = [
+  "Full Stack Developer",
+  "Software Engineer",
+  "Startup Co-founder",
+  "Backend & API Architect",
+  "Open Source Author",
 ];
 
-const projectsData = [
+const PRINCIPLES = [
+  {
+    num: "01",
+    title: "Clean Architecture",
+    desc: "Modular, readable, and well-tested codebases engineered to scale smoothly without technical debt.",
+  },
+  {
+    num: "02",
+    title: "User-First Execution",
+    desc: "Fast load times, clear interfaces, and thoughtful interactions designed around real user needs.",
+  },
+  {
+    num: "03",
+    title: "Performance & Craft",
+    desc: "Responsive web and mobile products built with semantic HTML, accessible UI, and lean bundles.",
+  },
+  {
+    num: "04",
+    title: "Continuous Growth",
+    desc: "Pursuing a BCA degree while exploring distributed systems, cloud infrastructure, and modern tooling.",
+  },
+];
+
+const PROJECTS = [
   {
     id: 1,
     title: "ServeX",
@@ -84,11 +104,13 @@ const projectsData = [
     tag: "Commercial Startup",
     role: "Co-founder & Lead Developer",
     image: servexImg,
+    imageAlt: "ServeX on-demand local services mobile app and marketplace interface",
     description:
-      "A complete on-demand marketplace platform connecting customers with vetted local service professionals across Nepal. Architected scalable Node.js microservices, real-time push notifications, payment handling, and the Android application on Google Play.",
+      "On-demand marketplace connecting customers with vetted service professionals across Nepal. Architected Node.js microservices, real-time notifications, payment flows, and the Android app on Google Play.",
     tech: ["React Native", "Node.js", "Express", "MongoDB", "Google Play"],
     liveLink:
       "https://play.google.com/store/apps/details?id=com.laayo.servexapp&hl=en_IN",
+    liveLabel: "Play Store",
     blogLink:
       "https://blog.anujkattel.com.np/how-we-started-servex-our-story-and-vision/",
   },
@@ -97,26 +119,30 @@ const projectsData = [
     title: "Instagram Media Downloader",
     category: "Web Application",
     type: "web",
-    tag: "High Traffic Tool",
+    tag: "Web Tool",
     role: "Creator & Developer",
     image: instagramImg,
+    imageAlt: "Instagram Media Downloader web application interface screenshot",
     description:
-      "High-speed media processing web application designed to download Instagram reels, stories, and carousel videos in high resolution with automated URL sanitization and server-side media streaming.",
+      "Fast media processing web app to download Instagram reels, stories, and carousel videos in high resolution with URL validation and server-side media streaming.",
     tech: ["React", "Node.js", "Express", "Tailwind CSS", "REST API"],
     liveLink: "https://instagram.anujkattel.com.np",
+    liveLabel: "Live App",
   },
   {
     id: 3,
     title: "Smart Geolocation Explorer",
-    category: "Web Application & Tool",
-    type: "tools",
-    tag: "Interactive Tool",
+    category: "Web Application",
+    type: "web",
+    tag: "Mapping Tool",
     role: "Creator & Developer",
     image: locationImg,
+    imageAlt: "Smart Geolocation Explorer interactive map and coordinates lookup preview",
     description:
-      "Interactive browser-based geolocation and mapping application leveraging HTML5 Geolocation and OpenStreetMap reverse geocoding to resolve exact postal coordinates, regional districts, accuracy radius, and live map view.",
-    tech: ["React", "Geolocation API", "OpenStreetMap", "Interactive UI"],
+      "Browser-based geolocation and mapping utility using HTML5 Geolocation and OpenStreetMap reverse geocoding to resolve postal coordinates, regional districts, accuracy radius, and live maps.",
+    tech: ["React", "Geolocation API", "OpenStreetMap", "Responsive UI"],
     liveLink: "https://anujkattel.com.np/projects/location",
+    liveLabel: "Live Tool",
   },
   {
     id: 4,
@@ -127,126 +153,64 @@ const projectsData = [
     role: "Author & Maintainer",
     image: null,
     isNpm: true,
-    description:
-      "Published npm library for instantaneous public IP detection and reverse IP geolocation lookup. Retrieves country, city, postal code, latitude/longitude, timezone, and network ISP with zero external dependencies.",
-    tech: ["Node.js", "JavaScript", "npm", "REST API", "MIT License"],
-    liveLink: "https://www.npmjs.com/package/ip-based-location",
-    githubLink: "https://github.com/anujsmit/ipbasedlocation",
     installCmd: "npm install ip-based-location",
     version: "1.0.2",
-  }
+    description:
+      "Zero-dependency npm package for fast public IP detection and reverse IP geolocation lookup returning country, city, postal code, coordinates, timezone, and ISP details.",
+    tech: ["Node.js", "JavaScript", "npm", "REST API", "MIT License"],
+    liveLink: "https://www.npmjs.com/package/ip-based-location",
+    liveLabel: "View on npm",
+    githubLink: "https://github.com/anujsmit/ipbasedlocation",
+  },
 ];
 
-const terminalTabs = [
+const SKILL_CATEGORIES = [
   {
-    id: "npm",
-    label: "ip-based-location",
-    cmd: "npx ip-based-location --demo",
-    output: `{
-  "status": "success",
-  "ip": "103.145.74.12",
-  "isp": "Nepal Telecom (NTC)",
-  "country": "Nepal",
-  "countryCode": "NP",
-  "region": "Koshi Province",
-  "city": "Jhapa",
-  "postal": "57200",
-  "lat": 26.65,
-  "lon": 87.98,
-  "timezone": "Asia/Kathmandu",
-  "asn": "AS4007",
-  "latencyMs": 14
-}`
-  },
-  {
-    id: "profile",
-    label: "Developer Profile API",
-    cmd: "curl -s https://api.anujkattel.com.np/v1/engineer",
-    output: `{
-  "name": "Anuj Kattel",
-  "title": "Full Stack Developer & Founder",
-  "status": "Available for High-Impact Projects",
-  "location": "Jhapa, Nepal (Open for Remote Worldwide)",
-  "primaryStack": ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "TypeScript"],
-  "coreCompetencies": [
-    "High-throughput RESTful Microservices",
-    "Cross-platform Native Mobile Apps",
-    "Intuitive, Ultra-Fast Responsive User Interfaces",
-    "Production Cloud Infrastructure"
-  ],
-  "experienceYears": 4,
-  "shippedCount": 20,
-  "contact": {
-    "email": "anujkattel62@gmail.com",
-    "phone": "+977 9825995421",
-    "whatsapp": "https://wa.me/9779825995421"
-  }
-}`
-  },
-  {
-    id: "servex",
-    label: "ServeX Telemetry",
-    cmd: "servex --telemetry --verbose",
-    output: `{
-  "service": "ServeX On-Demand Marketplace",
-  "uptime": "99.98%",
-  "deployment": "Google Play Production",
-  "verifiedPartners": 240,
-  "activeServiceCategories": 18,
-  "avgApiResponseMs": 28,
-  "pushNotificationRate": "99.4%",
-  "leadTech": "Anuj Kattel"
-}`
-  }
-];
-
-const skillCategories = [
-  {
-    title: "Frontend Engineering",
+    title: "Frontend",
     icon: <FaLayerGroup />,
     skills: [
-      { name: "React", icon: <SiReact />, color: "#61DAFB", level: "Expert" },
-      { name: "Next.js", icon: <SiNextdotjs />, color: "#ffffff", level: "Advanced" },
+      { name: "React", icon: <SiReact />, color: "#0ea5e9", level: "Expert" },
+      { name: "Next.js", icon: <SiNextdotjs />, color: "currentColor", level: "Advanced" },
       { name: "TypeScript", icon: <SiTypescript />, color: "#3178C6", level: "Advanced" },
-      { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38B2AC", level: "Expert" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#14b8a6", level: "Expert" },
       { name: "Redux", icon: <SiRedux />, color: "#764ABC", level: "Advanced" },
       { name: "REST & WebSockets", icon: <FaCode />, color: "#f97316", level: "Expert" },
     ],
   },
   {
-    title: "Backend & Systems",
+    title: "Backend & APIs",
     icon: <FaServer />,
     skills: [
-      { name: "Node.js", icon: <SiNodedotjs />, color: "#339933", level: "Expert" },
-      { name: "Express.js", icon: <SiExpress />, color: "#cccccc", level: "Expert" },
+      { name: "Node.js", icon: <SiNodedotjs />, color: "#22c55e", level: "Expert" },
+      { name: "Express.js", icon: <SiExpress />, color: "currentColor", level: "Expert" },
       { name: "GraphQL", icon: <SiGraphql />, color: "#E10098", level: "Advanced" },
       { name: "REST APIs", icon: <FaCode />, color: "#f97316", level: "Expert" },
-      { name: "Prisma ORM", icon: <SiPrisma />, color: "#2D3748", level: "Advanced" },
+      { name: "Prisma ORM", icon: <SiPrisma />, color: "currentColor", level: "Advanced" },
     ],
   },
   {
     title: "Databases & Cloud",
     icon: <FaDatabase />,
     skills: [
-      { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169E1", level: "Advanced" },
-      { name: "MongoDB", icon: <SiMongodb />, color: "#47A248", level: "Expert" },
-      { name: "Supabase", icon: <SiSupabase />, color: "#3ECF8E", level: "Advanced" },
-      { name: "Firebase", icon: <SiFirebase />, color: "#FFCA28", level: "Advanced" },
-      { name: "Docker", icon: <SiDocker />, color: "#2496ED", level: "Intermediate" },
-      { name: "Git & GitHub", icon: <SiGit />, color: "#F05032", level: "Expert" },
+      { name: "PostgreSQL", icon: <SiPostgresql />, color: "#3b82f6", level: "Advanced" },
+      { name: "MongoDB", icon: <SiMongodb />, color: "#22c55e", level: "Expert" },
+      { name: "Supabase", icon: <SiSupabase />, color: "#10b981", level: "Advanced" },
+      { name: "Firebase", icon: <SiFirebase />, color: "#eab308", level: "Advanced" },
+      { name: "Docker", icon: <SiDocker />, color: "#0284c7", level: "Intermediate" },
+      { name: "Git & GitHub", icon: <SiGit />, color: "#f05032", level: "Expert" },
     ],
   },
 ];
 
-const timelineData = [
+const TIMELINE = [
   {
     period: "2024 — Present",
     role: "Co-founder & Lead Developer",
     organization: "ServeX",
     location: "Jhapa, Nepal",
-    badge: "Commercial Startup",
+    badge: "Startup",
     description:
-      "Spearheading product engineering and technical architecture for the ServeX multi-service platform. Designed the scalable Node.js microservices, mobile applications for customers and providers, and administrative operations.",
+      "Leading engineering and product architecture for ServeX, designing Node.js microservices, customer and provider mobile apps, and real-time operational workflows.",
   },
   {
     period: "2021 — Present",
@@ -255,40 +219,29 @@ const timelineData = [
     location: "Remote Worldwide",
     badge: "Contract",
     description:
-      "Delivering full-stack web and mobile systems for clients globally. Specializing in high-performance React frontends, robust Node/Express backends, and reliable PostgreSQL/MongoDB schemas.",
+      "Building responsive React web applications, Node/Express APIs, and PostgreSQL/MongoDB data layers for international startups and product teams.",
   },
   {
     period: "2024 — Present",
     role: "Bachelor of Computer Application (BCA)",
     organization: "Sikkim Manipal Institute of Technology",
     location: "India",
-    badge: "Academic Degree",
+    badge: "Education",
     description:
-      "Pursuing formal higher computer science degree with focus on Data Structures, Database Systems, Software Architecture, and Operating Systems.",
+      "Pursuing undergraduate computer science studies focused on Data Structures, Database Systems, Software Architecture, and Operating Systems.",
   },
 ];
 
-/* ==========================================================================
-   REUSABLE 2D INTERACTIVE CARD COMPONENT
-   ========================================================================== */
-function InteractiveCard({ children, className = "", style = {}, onClick }) {
-  return (
-    <div
-      className={`modern-card-2d ${className}`}
-      style={style}
-      onClick={onClick}
-    >
-      {children}
-    </div>
-  );
-}
+const NAV_LINKS = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
 
-
-/* ==========================================================================
-   MAIN APPLICATION (ONE-PAGE & ONE-FILE MODERN PORTFOLIO)
-   ========================================================================== */
 export default function App() {
-  // Theme state: dark obsidian vs warm light
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = localStorage.getItem("theme");
@@ -303,132 +256,108 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Dynamic typewriter for roles
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  // Subtle typewriter effect for hero role
+  const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(130);
 
-  // Filter & Search
-  const [activeProjectFilter, setActiveProjectFilter] = useState("all");
+  // Interactive UI states
+  const [projectFilter, setProjectFilter] = useState("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedNpm, setCopiedNpm] = useState(false);
-
-  // Contact form
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [formSent, setFormSent] = useState(false);
 
-  // Interactive Developer Terminal State
-  const [activeTerminalTab, setActiveTerminalTab] = useState("npm");
-  const [copiedTerm, setCopiedTerm] = useState(false);
-
-  const copyTerminalOutput = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedTerm(true);
-      setTimeout(() => setCopiedTerm(false), 2400);
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  const currentTerminal =
-    terminalTabs.find((t) => t.id === activeTerminalTab) || terminalTabs[0];
-
-  const roles = [
-    "Full Stack Developer",
-    "Software Engineer",
-    "Startup Co-founder",
-    "API Architect",
-    "Open Source Creator",
-  ];
-
-  // Theme synchronization with DOM
+  // Sync theme with document root
   useEffect(() => {
-    const themeName = isDark ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", themeName);
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-      document.documentElement.classList.remove("light");
-    } else {
-      document.documentElement.classList.add("light");
-      document.documentElement.classList.remove("dark");
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.classList.toggle("light", !isDark);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // ignore storage errors
     }
-    localStorage.setItem("theme", themeName);
   }, [isDark]);
 
-  // Scroll listener for progress and active section spy
+  // Lock body scroll when mobile drawer is open
   useEffect(() => {
-    const handleScroll = () => {
-      const total =
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  // Scroll progress & active nav spy
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollable =
         document.documentElement.scrollHeight - window.innerHeight || 1;
-      const progress = (window.scrollY / total) * 100;
-      setScrollProgress(progress);
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)));
 
-      const sections = ["home", "about", "projects", "skills", "experience", "contact"];
-      const scrollPos = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
+      const scrollPos = window.scrollY + 180;
+      for (const item of NAV_LINKS) {
+        const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
+            setActiveSection(item.id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Typewriter effect
+  // Role typewriter
   useEffect(() => {
-    const currentRole = roles[currentRoleIndex];
+    const currentRole = ROLES[roleIndex];
+    let delay = isDeleting ? 55 : 95;
+
+    if (!isDeleting && displayText.length === currentRole.length) {
+      delay = 2000;
+    }
+
     const timer = setTimeout(() => {
       if (!isDeleting) {
         if (displayText.length < currentRole.length) {
-          setDisplayText(currentRole.substring(0, displayText.length + 1));
-          setTypingSpeed(110);
+          setDisplayText(currentRole.slice(0, displayText.length + 1));
         } else {
           setIsDeleting(true);
-          setTypingSpeed(2200);
         }
       } else {
         if (displayText.length > 0) {
-          setDisplayText(currentRole.substring(0, displayText.length - 1));
-          setTypingSpeed(60);
+          setDisplayText(currentRole.slice(0, displayText.length - 1));
         } else {
           setIsDeleting(false);
-          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-          setTypingSpeed(120);
+          setRoleIndex((prev) => (prev + 1) % ROLES.length);
         }
       }
-    }, typingSpeed);
+    }, delay);
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, currentRoleIndex, typingSpeed]);
+  }, [displayText, isDeleting, roleIndex]);
 
-  const copyEmail = async () => {
+  const copyText = async (text, setter) => {
     try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2400);
-    } catch (e) {
-      console.error(e);
+      await navigator.clipboard.writeText(text);
+      setter(true);
+      setTimeout(() => setter(false), 2200);
+    } catch (err) {
+      console.error("Clipboard copy failed:", err);
     }
   };
 
-  const copyNpmCmd = async (cmd) => {
-    try {
-      await navigator.clipboard.writeText(cmd);
-      setCopiedNpm(true);
-      setTimeout(() => setCopiedNpm(false), 2400);
-    } catch (e) {
-      console.error(e);
+  const scrollTo = (id) => {
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -440,7 +369,7 @@ export default function App() {
     const body = encodeURIComponent(
       `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
     );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
 
     setFormSent(true);
     setTimeout(() => {
@@ -449,38 +378,34 @@ export default function App() {
     }, 4500);
   };
 
-  const scrollTo = (id) => {
-    setMenuOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   const filteredProjects =
-    activeProjectFilter === "all"
-      ? projectsData
-      : projectsData.filter((p) => p.type === activeProjectFilter);
+    projectFilter === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.type === projectFilter);
 
   return (
     <div className="portfolio-app-root">
-      {/* 2D MODERN AMBIENT TECH BACKGROUND */}
+      {/* Skip Link for Accessibility & SEO */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      {/* Clean Ambient Background */}
       <div className="modern-ambient-bg" aria-hidden="true">
-        <div className="ambient-glow glow-orange" />
-        <div className="ambient-glow glow-cyan" />
-        <div className="ambient-glow glow-violet" />
+        <div className="ambient-glow ambient-glow-1" />
+        <div className="ambient-glow ambient-glow-2" />
         <div className="ambient-grid-pattern" />
       </div>
 
-      {/* 2. READING PROGRESS BAR */}
+      {/* Scroll Progress Indicator */}
       <div
         className="scroll-progress-bar"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
 
-      {/* 3. RESPONSIVE GLASSMORPHIC NAVBAR */}
-      <header className="navbar navbar-scrolled">
+      {/* Sticky Glassmorphic Header */}
+      <header className="navbar">
         <div className="navbar-container">
           <a
             href="#home"
@@ -491,25 +416,23 @@ export default function App() {
             className="navbar-brand"
           >
             <div className="navbar-profile-wrapper">
-              <img src={profileImg} alt={profile.name} className="navbar-profile-img" />
-              <span className="navbar-status-indicator" title="Available for work" />
+              <img
+                src={profileImg}
+                alt={PROFILE.name}
+                width="38"
+                height="38"
+                className="navbar-profile-img"
+              />
+              <span className="navbar-status-indicator" aria-hidden="true" />
             </div>
             <div className="navbar-brand-text">
-              <span className="navbar-name">{profile.name}</span>
-              <span className="navbar-title-small">Full Stack Dev</span>
+              <span className="navbar-name">{PROFILE.name}</span>
+              <span className="navbar-title-small">{PROFILE.shortRole}</span>
             </div>
           </a>
 
-          {/* DESKTOP NAV LINKS */}
-          <nav className="navbar-links" aria-label="Main Navigation">
-            {[
-              { id: "home", label: "Home" },
-              { id: "about", label: "About" },
-              { id: "projects", label: "Projects" },
-              { id: "skills", label: "Skills" },
-              { id: "experience", label: "Timeline" },
-              { id: "contact", label: "Contact" },
-            ].map((link) => (
+          <nav className="navbar-links" aria-label="Primary Navigation">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
@@ -517,6 +440,7 @@ export default function App() {
                   e.preventDefault();
                   scrollTo(link.id);
                 }}
+                aria-current={activeSection === link.id ? "page" : undefined}
                 className={`navbar-link ${
                   activeSection === link.id ? "navbar-link-active" : ""
                 }`}
@@ -526,71 +450,78 @@ export default function App() {
             ))}
           </nav>
 
-          {/* ACTIONS */}
           <div className="navbar-actions">
             <button
               type="button"
               className="theme-toggle-btn"
               onClick={() => setIsDark((prev) => !prev)}
-              aria-label={isDark ? "Light Mode" : "Dark Mode"}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
               title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {isDark ? <FaSun /> : <FaMoon />}
             </button>
 
-            <button
-              type="button"
-              onClick={() => scrollTo("contact")}
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("contact");
+              }}
               className="navbar-cta-btn"
             >
               <span>Let's Talk</span>
-              <FaPaperPlane className="navbar-cta-icon" />
-            </button>
+              <FaPaperPlane aria-hidden="true" />
+            </a>
 
             <button
               type="button"
               className="navbar-menu-button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
           </div>
         </div>
 
-        {/* MOBILE DRAWER */}
+        {/* Mobile Drawer */}
         <div
           className={`mobile-overlay ${menuOpen ? "mobile-overlay-open" : ""}`}
           onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
         />
-        <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
+        <div
+          className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}
+          aria-hidden={!menuOpen}
+        >
           <div className="mobile-menu-header">
             <div className="navbar-profile-wrapper">
-              <img src={profileImg} alt={profile.name} className="navbar-profile-img" />
-              <span className="navbar-status-indicator" />
+              <img
+                src={profileImg}
+                alt=""
+                width="38"
+                height="38"
+                className="navbar-profile-img"
+              />
+              <span className="navbar-status-indicator" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="mobile-menu-name">{profile.name}</h3>
+              <p className="mobile-menu-name">{PROFILE.name}</p>
               <p className="mobile-menu-role">Available for hire</p>
             </div>
             <button
+              type="button"
               className="mobile-close-btn"
               onClick={() => setMenuOpen(false)}
-              aria-label="Close"
+              aria-label="Close navigation menu"
             >
               <FaTimes />
             </button>
           </div>
 
-          <div className="mobile-nav-links">
-            {[
-              { id: "home", label: "Home" },
-              { id: "about", label: "About" },
-              { id: "projects", label: "Projects" },
-              { id: "skills", label: "Skills" },
-              { id: "experience", label: "Timeline" },
-              { id: "contact", label: "Contact" },
-            ].map((link) => (
+          <nav className="mobile-nav-links" aria-label="Mobile Navigation">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
@@ -603,10 +534,10 @@ export default function App() {
                 }`}
               >
                 <span>{link.label}</span>
-                <FaArrowRight className="mobile-link-arrow" />
+                <FaArrowRight aria-hidden="true" />
               </a>
             ))}
-          </div>
+          </nav>
 
           <div className="mobile-menu-footer">
             <button
@@ -614,140 +545,145 @@ export default function App() {
               className="mobile-cta-btn"
               onClick={() => scrollTo("contact")}
             >
-              Get In Touch &rarr;
+              Get In Touch
             </button>
           </div>
         </div>
       </header>
 
-      {/* 4. MAIN SINGLE-PAGE CONTENT */}
-      <main className="single-page-content-wrapper">
+      {/* Main Content */}
+      <main id="main-content" className="single-page-content-wrapper">
         {/* ========================================================
             HERO SECTION
             ======================================================== */}
-        <section id="home" className="portfolio-hero-section">
+        <section id="home" className="portfolio-hero-section" aria-labelledby="hero-heading">
           <div className="portfolio-hero-grid">
-            {/* LEFT CONTENT */}
             <div className="portfolio-hero-left">
               <div className="hero-badge-pill">
-                <span className="pulse-radar-dot" />
-                <span>Available for Full-time Roles &amp; Contracts</span>
+                <span className="pulse-radar-dot" aria-hidden="true" />
+                <span>Available for Full-Time Roles &amp; Projects</span>
               </div>
 
-              <h1 className="hero-main-title">
-                Hi, I'm <span className="text-gradient-orange">{profile.name}</span>
+              <h1 id="hero-heading" className="hero-main-title">
+                Hi, I'm <span className="text-gradient-orange">{PROFILE.name}</span>
               </h1>
 
-              <div className="hero-typewriter-box">
-                <span className="typewriter-prefix">&gt; </span>
+              <div className="hero-typewriter-box" aria-live="polite">
+                <span className="typewriter-prefix" aria-hidden="true">&gt;</span>
                 <span className="typewriter-text">{displayText || "\u00A0"}</span>
-                <span className="typewriter-cursor">|</span>
+                <span className="typewriter-cursor" aria-hidden="true">|</span>
               </div>
 
-              <p className="hero-summary-bio">{profile.bio}</p>
+              <p className="hero-summary-bio">{PROFILE.bio}</p>
 
-              {/* ACTION BUTTONS */}
               <div className="hero-action-buttons">
-                <button
-                  type="button"
-                  onClick={() => scrollTo("projects")}
+                <a
+                  href="#projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo("projects");
+                  }}
                   className="hero-btn primary-btn-2d"
                 >
-                  <span>Explore Work</span>
-                  <FaArrowRight />
-                </button>
+                  <span>View Projects</span>
+                  <FaArrowRight aria-hidden="true" />
+                </a>
 
-                <button
-                  type="button"
-                  onClick={() => scrollTo("contact")}
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo("contact");
+                  }}
                   className="hero-btn secondary-btn-2d"
                 >
-                  <FaEnvelope />
-                  <span>Get In Touch</span>
-                </button>
+                  <FaEnvelope aria-hidden="true" />
+                  <span>Contact Me</span>
+                </a>
 
                 <button
                   type="button"
-                  onClick={copyEmail}
+                  onClick={() => copyText(PROFILE.email, setCopiedEmail)}
                   className="hero-btn ghost-btn-2d"
-                  title="Copy email"
                 >
                   {copiedEmail ? (
                     <>
-                      <FaCheck className="copy-check-green" />
-                      <span>Copied!</span>
+                      <FaCheck className="copy-check-green" aria-hidden="true" />
+                      <span>Email Copied</span>
                     </>
                   ) : (
                     <>
-                      <FaCopy />
+                      <FaCopy aria-hidden="true" />
                       <span>Copy Email</span>
                     </>
                   )}
                 </button>
-
-                <a
-                  href="https://anujkattel.com.np"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-btn outline-btn-2d"
-                  title="View Curriculum Vitae"
-                >
-                  <span>View CV</span>
-                  <FaExternalLinkAlt size={11} />
-                </a>
               </div>
 
-              {/* SOCIAL BUTTONS */}
               <div className="hero-social-row">
                 <span className="hero-social-label">Connect:</span>
                 <div className="hero-social-links">
                   <a
-                    href={profile.github}
+                    href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-pill-2d"
                   >
-                    <FaGithub />
+                    <FaGithub aria-hidden="true" />
                     <span>GitHub</span>
                   </a>
                   <a
-                    href={profile.linkedin}
+                    href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-pill-2d"
                   >
-                    <FaLinkedin />
+                    <FaLinkedin aria-hidden="true" />
                     <span>LinkedIn</span>
                   </a>
                   <a
-                    href={profile.whatsapp}
+                    href={PROFILE.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-pill-2d whatsapp-pill"
                   >
-                    <FaWhatsapp />
+                    <FaWhatsapp aria-hidden="true" />
                     <span>WhatsApp</span>
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT: MODERN 2D HERO SHOWCASE CARD */}
-            <div className="portfolio-hero-right">
+            {/* Right Column: Clean Profile Summary Card */}
+            <aside className="portfolio-hero-right" aria-label="Developer profile summary">
               <div className="hero-showcase-2d-card">
                 <div className="showcase-card-header">
                   <div className="showcase-avatar-wrapper">
-                    <img src={profileImg} alt={profile.name} className="showcase-avatar-img" />
+                    <img
+                      src={profileImg}
+                      alt={`${PROFILE.name}, ${PROFILE.title}`}
+                      width="68"
+                      height="68"
+                      fetchPriority="high"
+                      className="showcase-avatar-img"
+                    />
                     <span className="showcase-online-dot" title="Available for hire" />
                   </div>
                   <div className="showcase-header-text">
                     <div className="showcase-name-row">
-                      <h3 className="showcase-name">{profile.name}</h3>
-                      <span className="showcase-verified-badge" title="Verified Founder & Engineer">✓</span>
+                      <p className="showcase-name">{PROFILE.name}</p>
+                      <span
+                        className="showcase-verified-badge"
+                        title="Verified Founder &amp; Engineer"
+                        aria-label="Verified"
+                      >
+                        ✓
+                      </span>
                     </div>
-                    <p className="showcase-title">{profile.title}</p>
+                    <p className="showcase-title">{PROFILE.title}</p>
                     <p className="showcase-location">
-                      <FaMapMarkerAlt /> {profile.location}
+                      <FaMapMarkerAlt aria-hidden="true" />
+                      <span>{PROFILE.location}</span>
                     </p>
                   </div>
                 </div>
@@ -757,12 +693,12 @@ export default function App() {
                     <span className="stat-num">4+</span>
                     <span className="stat-lbl">Years Exp</span>
                   </div>
-                  <div className="showcase-stat-divider" />
+                  <div className="showcase-stat-divider" aria-hidden="true" />
                   <div className="showcase-stat-item">
                     <span className="stat-num">20+</span>
-                    <span className="stat-lbl">Projects</span>
+                    <span className="stat-lbl">Shipped</span>
                   </div>
-                  <div className="showcase-stat-divider" />
+                  <div className="showcase-stat-divider" aria-hidden="true" />
                   <div className="showcase-stat-item">
                     <span className="stat-num">10k+</span>
                     <span className="stat-lbl">Users</span>
@@ -770,194 +706,89 @@ export default function App() {
                 </div>
 
                 <div className="showcase-tech-container">
-                  <span className="showcase-tech-label">Core Tech Stack</span>
+                  <span className="showcase-tech-label">Core Stack</span>
                   <div className="showcase-tech-tags">
-                    <span className="showcase-tech-badge">React</span>
-                    <span className="showcase-tech-badge">Node.js</span>
-                    <span className="showcase-tech-badge">TypeScript</span>
-                    <span className="showcase-tech-badge">Express</span>
-                    <span className="showcase-tech-badge">MongoDB</span>
-                    <span className="showcase-tech-badge">PostgreSQL</span>
+                    {["React", "Node.js", "TypeScript", "Express", "MongoDB", "PostgreSQL"].map(
+                      (tech) => (
+                        <span key={tech} className="showcase-tech-badge">
+                          {tech}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
 
-                <div className="showcase-action-footer">
-                  <button
-                    type="button"
-                    onClick={() => scrollTo("contact")}
-                    className="showcase-contact-btn"
-                  >
-                    <span>Collaborate with Anuj</span>
-                    <FaArrowRight />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("contact")}
+                  className="showcase-contact-btn"
+                >
+                  <span>Start a Conversation</span>
+                  <FaArrowRight aria-hidden="true" />
+                </button>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
 
         {/* ========================================================
-            METRICS STRIP (Modern Glass Cards)
+            ABOUT SECTION
             ======================================================== */}
-        <section className="metrics-strip-section">
-          <div className="metrics-grid">
-            {statsData.map((stat, i) => (
-              <InteractiveCard key={i} className="metric-glass-card">
-                <div className="metric-card-content">
-                  <div className="metric-icon-box">{stat.icon}</div>
-                  <div className="metric-value-text">{stat.value}</div>
-                  <div className="metric-label-title">{stat.label}</div>
-                  <div className="metric-detail-desc">{stat.detail}</div>
-                </div>
-              </InteractiveCard>
-            ))}
-          </div>
-        </section>
-
-        {/* ========================================================
-            ABOUT & PHILOSOPHY SECTION
-            ======================================================== */}
-        <section id="about" className="section-container">
+        <section id="about" className="section-container" aria-labelledby="about-heading">
           <div className="section-heading-center">
-            <span className="section-badge-pill">01 — About Me</span>
-            <h2 className="section-main-title">
+            <span className="section-badge-pill">01 — About</span>
+            <h2 id="about-heading" className="section-main-title">
               Engineering with <span className="text-gradient-orange">Purpose.</span>
             </h2>
             <p className="section-sub-desc">
-              I believe in clean architecture, user-first execution, and building digital
-              products that withstand real-world production demands.
+              Focused on clean architecture, reliable backend systems, and fast user interfaces
+              built for real-world production scale.
             </p>
           </div>
 
           <div className="values-grid-2d">
-            {[
-              {
-                num: "01",
-                title: "Clean Code & Architecture",
-                desc: "Modular, well-documented, testable codebases built to scale gracefully without accumulating debt.",
-              },
-              {
-                num: "02",
-                title: "User-Centered Execution",
-                desc: "Speed, intuitive interface interactions, and accessible designs that solve authentic user pain points.",
-              },
-              {
-                num: "03",
-                title: "Modern UI & Performance",
-                desc: "Crafting lightning-fast, accessible, and intuitive digital interfaces with clean architecture and reactive state management.",
-              },
-              {
-                num: "04",
-                title: "Continuous Learning",
-                desc: "Pursuing BCA at Sikkim Manipal Institute of Technology, continually exploring distributed systems and cloud paradigms.",
-              },
-            ].map((v, i) => (
-              <InteractiveCard key={i} className="value-card-2d">
-                <div className="value-card-num">{v.num}</div>
-                <h3 className="value-card-title">{v.title}</h3>
-                <p className="value-card-desc">{v.desc}</p>
-              </InteractiveCard>
+            {PRINCIPLES.map((item) => (
+              <div key={item.num} className="value-card-2d modern-card-2d">
+                <div className="value-card-num">{item.num}</div>
+                <h3 className="value-card-title">{item.title}</h3>
+                <p className="value-card-desc">{item.desc}</p>
+              </div>
             ))}
           </div>
         </section>
 
         {/* ========================================================
-            INTERACTIVE DEVELOPER TERMINAL / CLI PLAYGROUND
+            FEATURED PROJECTS SECTION
             ======================================================== */}
-        <section className="section-container">
+        <section
+          id="projects"
+          className="section-container soft-backdrop"
+          aria-labelledby="projects-heading"
+        >
           <div className="section-heading-center">
-            <span className="section-badge-pill">01.5 — Live Engineering Console</span>
-            <h2 className="section-main-title">
-              Interactive <span className="text-gradient-orange">Developer Console</span>
+            <span className="section-badge-pill">02 — Portfolio</span>
+            <h2 id="projects-heading" className="section-main-title">
+              Featured <span className="text-gradient-orange">Projects</span>
             </h2>
             <p className="section-sub-desc">
-              Test real API endpoints, query npm telemetry, or inspect production architecture in real time.
-            </p>
-          </div>
-
-          <InteractiveCard className="terminal-window-card">
-            <div className="terminal-window-bar">
-              <div className="terminal-traffic-lights">
-                <span className="traffic-dot close-dot" />
-                <span className="traffic-dot minimize-dot" />
-                <span className="traffic-dot expand-dot" />
-              </div>
-
-              <div className="terminal-tabs-row">
-                {terminalTabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    className={`terminal-tab-pill ${
-                      activeTerminalTab === tab.id ? "active-tab" : ""
-                    }`}
-                    onClick={() => setActiveTerminalTab(tab.id)}
-                  >
-                    <FaTerminal size={11} />
-                    <span>{tab.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="terminal-copy-action-btn"
-                onClick={() => copyTerminalOutput(currentTerminal.output)}
-                title="Copy Output"
-              >
-                {copiedTerm ? <FaCheck className="copy-check-green" /> : <FaCopy />}
-                <span>{copiedTerm ? "Copied" : "Copy Output"}</span>
-              </button>
-            </div>
-
-            <div className="terminal-window-viewport">
-              <div className="terminal-cmd-line">
-                <span className="terminal-prompt-user">anuj@workstation</span>
-                <span className="terminal-prompt-symbol">:~$</span>
-                <span className="terminal-cmd-text">{currentTerminal.cmd}</span>
-              </div>
-
-              <pre className="terminal-output-code">
-                <code>{currentTerminal.output}</code>
-              </pre>
-
-              <div className="terminal-footer-meta">
-                <span className="terminal-meta-tag">Status: 200 OK</span>
-                <span className="terminal-meta-tag">Runtime: Node.js 22 LTS</span>
-                <span className="terminal-meta-tag">Latency: 14ms</span>
-                <span className="terminal-meta-tag">Protocol: HTTPS/3</span>
-              </div>
-            </div>
-          </InteractiveCard>
-        </section>
-
-        {/* ========================================================
-            FEATURED PROJECTS
-            ======================================================== */}
-        <section id="projects" className="section-container soft-backdrop">
-          <div className="section-heading-center">
-            <span className="section-badge-pill">02 — Selected Works</span>
-            <h2 className="section-main-title">
-              Featured Projects &amp; <span className="text-gradient-orange">Creations</span>
-            </h2>
-            <p className="section-sub-desc">
-              Commercial startups, high-throughput web tools, and open-source packages.
+              Commercial startups, web applications, and open-source tools built from scratch.
             </p>
 
-            {/* FILTER PILLS */}
-            <div className="project-filter-bar">
+            <div className="project-filter-bar" role="group" aria-label="Filter projects">
               {[
                 { id: "all", label: "All Projects" },
-                { id: "startup", label: "Commercial Startup" },
-                { id: "web", label: "Web Applications" },
-                { id: "oss", label: "Open Source NPM" },
+                { id: "startup", label: "Startup" },
+                { id: "web", label: "Web Apps" },
+                { id: "oss", label: "Open Source" },
               ].map((pill) => (
                 <button
                   key={pill.id}
+                  type="button"
+                  aria-pressed={projectFilter === pill.id}
                   className={`filter-pill-btn ${
-                    activeProjectFilter === pill.id ? "active-filter-pill" : ""
+                    projectFilter === pill.id ? "active-filter-pill" : ""
                   }`}
-                  onClick={() => setActiveProjectFilter(pill.id)}
+                  onClick={() => setProjectFilter(pill.id)}
                 >
                   {pill.label}
                 </button>
@@ -967,214 +798,180 @@ export default function App() {
 
           <div className="featured-projects-grid">
             {filteredProjects.map((project) => (
-              <InteractiveCard key={project.id} className="project-card-2d">
-                {project.isNpm ? (
-                  /* NPM CARD */
-                  <div className="npm-project-card-inner">
-                    <div className="terminal-header">
-                      <div className="terminal-dots">
-                        <span className="dot red" />
-                        <span className="dot yellow" />
-                        <span className="dot green" />
-                      </div>
-                      <span className="terminal-title">npm package &bull; v{project.version}</span>
-                    </div>
-
-                    <div className="terminal-body">
-                      <div className="terminal-prompt-row">
-                        <span className="terminal-dollar">$</span>
-                        <code className="terminal-code">{project.installCmd}</code>
-                        <button
-                          onClick={() => copyNpmCmd(project.installCmd)}
-                          className="terminal-copy-btn"
-                        >
-                          {copiedNpm ? <FaCheck /> : <FaCopy />}
-                          <span>{copiedNpm ? "Copied" : "Copy"}</span>
-                        </button>
+              <article key={project.id} className="project-card-2d modern-card-2d">
+                <div className="project-cover-wrapper">
+                  {project.isNpm ? (
+                    <div className="npm-showcase-banner">
+                      <div className="npm-banner-top">
+                        <div className="terminal-dots" aria-hidden="true">
+                          <span className="dot red" />
+                          <span className="dot yellow" />
+                          <span className="dot green" />
+                        </div>
+                        <span className="npm-version-pill">
+                          <FaBoxOpen aria-hidden="true" />
+                          <span>npm v{project.version}</span>
+                        </span>
                       </div>
 
-                      <div className="project-content-pad">
-                        <div className="project-category-row">
-                          <span className="project-tag-pill">{project.tag}</span>
-                          <span className="project-category-name">{project.category}</span>
-                        </div>
-
-                        <h3 className="project-title">{project.title}</h3>
-                        <p className="project-desc">{project.description}</p>
-
-                        <div className="project-tech-tags">
-                          {project.tech.map((t, idx) => (
-                            <span key={idx} className="tech-badge-mini">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="project-action-row">
-                          <a
-                            href={project.liveLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn-primary"
+                      <div className="npm-banner-center">
+                        <div className="terminal-prompt-row">
+                          <span className="terminal-dollar" aria-hidden="true">$</span>
+                          <code className="terminal-code">{project.installCmd}</code>
+                          <button
+                            type="button"
+                            onClick={() => copyText(project.installCmd, setCopiedNpm)}
+                            className="terminal-copy-btn"
+                            aria-label="Copy npm install command"
                           >
-                            <span>View on npm</span>
-                            <FaExternalLinkAlt size={12} />
-                          </a>
-                          <a
-                            href={project.githubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn-secondary"
-                          >
-                            <FaGithub />
-                            <span>Source Code</span>
-                          </a>
+                            {copiedNpm ? <FaCheck /> : <FaCopy />}
+                            <span>{copiedNpm ? "Copied" : "Copy"}</span>
+                          </button>
                         </div>
                       </div>
                     </div>
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      className="project-cover-img"
+                    />
+                  )}
+                  <div className="project-cover-overlay">
+                    <span className="cover-tag">{project.tag}</span>
                   </div>
-                ) : (
-                  /* VISUAL CARD */
-                  <div className="visual-project-inner">
-                    <div className="project-cover-wrapper">
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="project-cover-img"
-                        />
-                      ) : (
-                        <div className="project-cover-tech-showcase">
-                          <div className="tech-showcase-badge-box">
-                            <span className="tech-showcase-server-icon">⚡</span>
-                            <span className="tech-showcase-label">Distributed Socket Cluster</span>
-                            <span className="tech-showcase-sub">99.98% SLA &bull; Redis Pub/Sub &bull; 240+ Partners</span>
-                          </div>
-                        </div>
-                      )}
-                      <div className="project-cover-overlay">
-                        <span className="cover-tag">{project.tag}</span>
-                      </div>
-                    </div>
+                </div>
 
-                    <div className="project-body-content">
-                      <div className="project-meta-top">
-                        <span className="project-category-name">{project.category}</span>
-                        <span className="project-role-badge">{project.role}</span>
-                      </div>
-
-                      <h3 className="project-title">{project.title}</h3>
-                      <p className="project-desc">{project.description}</p>
-
-                      <div className="project-tech-tags">
-                        {project.tech.map((t, idx) => (
-                          <span key={idx} className="tech-badge-mini">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="project-action-row">
-                        <a
-                          href={project.liveLink}
-                          target={project.liveLink.startsWith("#") ? "_self" : "_blank"}
-                          rel="noopener noreferrer"
-                          className="project-btn-primary"
-                        >
-                          <span>Live Product</span>
-                          <FaExternalLinkAlt size={12} />
-                        </a>
-
-                        {project.githubLink && (
-                          <a
-                            href={project.githubLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn-secondary"
-                          >
-                            <FaGithub />
-                            <span>Source Code</span>
-                          </a>
-                        )}
-
-                        {project.blogLink && (
-                          <a
-                            href={project.blogLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-btn-secondary"
-                          >
-                            <span>Story &amp; Vision</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                <div className="project-body-content">
+                  <div className="project-meta-top">
+                    <span className="project-category-name">{project.category}</span>
+                    <span className="project-role-badge">{project.role}</span>
                   </div>
-                )}
-              </InteractiveCard>
+
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-desc">{project.description}</p>
+
+                  <div className="project-tech-tags">
+                    {project.tech.map((t) => (
+                      <span key={t} className="tech-badge-mini">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-action-row">
+                    <a
+                      href={project.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-btn-primary"
+                    >
+                      <span>{project.liveLabel}</span>
+                      <FaExternalLinkAlt size={11} aria-hidden="true" />
+                    </a>
+
+                    {project.githubLink && (
+                      <a
+                        href={project.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn-secondary"
+                      >
+                        <FaGithub aria-hidden="true" />
+                        <span>Source Code</span>
+                      </a>
+                    )}
+
+                    {project.blogLink && (
+                      <a
+                        href={project.blogLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-btn-secondary"
+                      >
+                        <span>Story &amp; Vision</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </section>
 
         {/* ========================================================
-            SKILLS & ARSENAL
+            SKILLS SECTION
             ======================================================== */}
-        <section id="skills" className="section-container">
+        <section id="skills" className="section-container" aria-labelledby="skills-heading">
           <div className="section-heading-center">
-            <span className="section-badge-pill">03 — Technical Arsenal</span>
-            <h2 className="section-main-title">
-              Technologies &amp; <span className="text-gradient-orange">Skillset</span>
+            <span className="section-badge-pill">03 — Tech Stack</span>
+            <h2 id="skills-heading" className="section-main-title">
+              Skills &amp; <span className="text-gradient-orange">Technologies</span>
             </h2>
             <p className="section-sub-desc">
-              My production-tested stack for architecting web, mobile, and distributed systems.
+              Production-tested tools I use to architect web, mobile, and backend systems.
             </p>
           </div>
 
           <div className="skills-category-grid">
-            {skillCategories.map((cat, i) => (
-              <InteractiveCard key={i} className="skill-cat-card">
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.title} className="skill-cat-card modern-card-2d">
                 <div className="skill-cat-header">
-                  <div className="skill-cat-icon">{cat.icon}</div>
+                  <div className="skill-cat-icon" aria-hidden="true">
+                    {cat.icon}
+                  </div>
                   <h3 className="skill-cat-title">{cat.title}</h3>
                 </div>
 
-                <div className="skill-items-list">
+                <ul className="skill-items-list">
                   {cat.skills.map((skill) => (
-                    <div key={skill.name} className="skill-item-row">
+                    <li key={skill.name} className="skill-item-row">
                       <div className="skill-item-left">
-                        <span className="skill-tech-icon" style={{ color: skill.color }}>
+                        <span
+                          className="skill-tech-icon"
+                          style={{ color: skill.color }}
+                          aria-hidden="true"
+                        >
                           {skill.icon}
                         </span>
                         <span className="skill-tech-name">{skill.name}</span>
                       </div>
                       <span className="skill-level-tag">{skill.level}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
-              </InteractiveCard>
+                </ul>
+              </div>
             ))}
           </div>
         </section>
 
         {/* ========================================================
-            CAREER TIMELINE & EDUCATION
+            EXPERIENCE & EDUCATION SECTION
             ======================================================== */}
-        <section id="experience" className="section-container soft-backdrop">
+        <section
+          id="experience"
+          className="section-container soft-backdrop"
+          aria-labelledby="experience-heading"
+        >
           <div className="section-heading-center">
             <span className="section-badge-pill">04 — Milestones</span>
-            <h2 className="section-main-title">
-              Career <span className="text-gradient-orange">Journey</span>
+            <h2 id="experience-heading" className="section-main-title">
+              Experience &amp; <span className="text-gradient-orange">Education</span>
             </h2>
             <p className="section-sub-desc">
-              Professional leadership, startup ventures, and ongoing academic growth.
+              Startup leadership, remote engineering, and academic background.
             </p>
           </div>
 
           <div className="timeline-container-2d">
-            {timelineData.map((item, idx) => (
-              <InteractiveCard key={idx} className="timeline-item-card">
+            {TIMELINE.map((item) => (
+              <article key={item.role} className="timeline-item-card modern-card-2d">
                 <div className="timeline-header-row">
-                  <div className="timeline-period-badge">{item.period}</div>
+                  <span className="timeline-period-badge">{item.period}</span>
                   <span className="timeline-tag-pill">{item.badge}</span>
                 </div>
 
@@ -1182,102 +979,108 @@ export default function App() {
 
                 <div className="timeline-meta-row">
                   <span className="timeline-org">
-                    <FaBriefcase className="timeline-icon" />
-                    {item.organization}
+                    <FaBriefcase className="timeline-icon" aria-hidden="true" />
+                    <span>{item.organization}</span>
                   </span>
                   <span className="timeline-loc">
-                    <FaMapMarkerAlt className="timeline-icon" />
-                    {item.location}
+                    <FaMapMarkerAlt className="timeline-icon" aria-hidden="true" />
+                    <span>{item.location}</span>
                   </span>
                 </div>
 
                 <p className="timeline-desc-text">{item.description}</p>
-              </InteractiveCard>
+              </article>
             ))}
           </div>
         </section>
 
         {/* ========================================================
-            CONTACT & HIRE ME SECTION
+            CONTACT SECTION
             ======================================================== */}
-        <section id="contact" className="section-container">
+        <section id="contact" className="section-container" aria-labelledby="contact-heading">
           <div className="contact-section-inner">
             <div className="contact-grid-2d">
-              {/* LEFT CHANNELS */}
               <div className="contact-info-col">
-                <span className="section-badge-pill">05 — Get In Touch</span>
-                <h2 className="contact-title">
-                  Let's Build Something <span className="text-gradient-orange">Extraordinary.</span>
+                <span className="section-badge-pill">05 — Contact</span>
+                <h2 id="contact-heading" className="contact-title">
+                  Let's Build Something{" "}
+                  <span className="text-gradient-orange">Great.</span>
                 </h2>
                 <p className="contact-desc">
-                  Have an innovative project, commercial startup, or engineering role you'd
-                  like to discuss? Drop a message or connect directly.
+                  Have a product idea, startup collaboration, or engineering role in mind?
+                  Reach out directly or send a message using the form.
                 </p>
 
-                <div className="contact-cards-list">
+                <address className="contact-cards-list">
                   <div className="contact-quick-card">
-                    <div className="quick-card-icon">
+                    <div className="quick-card-icon" aria-hidden="true">
                       <FaEnvelope />
                     </div>
                     <div className="quick-card-text">
-                      <span className="quick-card-label">Direct Email</span>
-                      <a href={`mailto:${profile.email}`} className="quick-card-value">
-                        {profile.email}
+                      <span className="quick-card-label">Email</span>
+                      <a href={`mailto:${PROFILE.email}`} className="quick-card-value">
+                        {PROFILE.email}
                       </a>
                     </div>
-                    <button onClick={copyEmail} className="quick-card-copy-btn" title="Copy">
-                      {copiedEmail ? <FaCheck /> : <FaCopy />}
+                    <button
+                      type="button"
+                      onClick={() => copyText(PROFILE.email, setCopiedEmail)}
+                      className="quick-card-copy-btn"
+                      aria-label="Copy email address"
+                      title="Copy email"
+                    >
+                      {copiedEmail ? <FaCheck className="copy-check-green" /> : <FaCopy />}
                     </button>
                   </div>
 
                   <div className="contact-quick-card">
-                    <div className="quick-card-icon whatsapp-color">
+                    <div className="quick-card-icon whatsapp-color" aria-hidden="true">
                       <FaWhatsapp />
                     </div>
                     <div className="quick-card-text">
-                      <span className="quick-card-label">WhatsApp Direct</span>
+                      <span className="quick-card-label">WhatsApp</span>
                       <a
-                        href={profile.whatsapp}
+                        href={PROFILE.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="quick-card-value"
                       >
-                        +977 9825995421
+                        {PROFILE.phone}
                       </a>
                     </div>
                     <a
-                      href={profile.whatsapp}
+                      href={PROFILE.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="quick-card-action-link"
+                      aria-label="Message on WhatsApp"
                     >
                       <FaArrowRight />
                     </a>
                   </div>
 
                   <div className="contact-quick-card">
-                    <div className="quick-card-icon">
+                    <div className="quick-card-icon" aria-hidden="true">
                       <FaMapMarkerAlt />
                     </div>
                     <div className="quick-card-text">
                       <span className="quick-card-label">Location</span>
-                      <span className="quick-card-value">{profile.location}</span>
+                      <span className="quick-card-value">{PROFILE.location}</span>
                     </div>
                   </div>
-                </div>
+                </address>
               </div>
 
-              {/* RIGHT: INTERACTIVE FORM */}
               <div className="contact-form-col">
-                <InteractiveCard className="contact-form-card">
-                  <h3 className="form-card-title">Send a Direct Message</h3>
+                <div className="contact-form-card modern-card-2d">
+                  <h3 className="form-card-title">Send a Message</h3>
                   <p className="form-card-subtitle">I typically reply within 24 hours.</p>
 
                   {formSent ? (
-                    <div className="form-success-message">
-                      <FaCheck className="success-icon" />
-                      <h4>Message Dispatched!</h4>
-                      <p>Your mail client has been opened. Looking forward to speaking!</p>
+                    <div className="form-success-message" role="status">
+                      <FaCheck className="success-icon" aria-hidden="true" />
+                      <h4>Message Ready</h4>
+                      <p>Your email client has been opened. Looking forward to connecting!</p>
                     </div>
                   ) : (
                     <form onSubmit={handleContactSubmit} className="contact-form">
@@ -1288,6 +1091,8 @@ export default function App() {
                         <input
                           type="text"
                           id="user-name"
+                          name="name"
+                          autoComplete="name"
                           required
                           placeholder="e.g. Alex Morgan"
                           className="form-input"
@@ -1305,6 +1110,8 @@ export default function App() {
                         <input
                           type="email"
                           id="user-email"
+                          name="email"
+                          autoComplete="email"
                           required
                           placeholder="alex@example.com"
                           className="form-input"
@@ -1321,6 +1128,7 @@ export default function App() {
                         </label>
                         <textarea
                           id="user-message"
+                          name="message"
                           rows="4"
                           required
                           placeholder="Tell me about your project, timeline, and goals..."
@@ -1334,69 +1142,57 @@ export default function App() {
 
                       <button type="submit" className="form-submit-btn">
                         <span>Send Message</span>
-                        <FaPaperPlane className="submit-icon" />
+                        <FaPaperPlane aria-hidden="true" />
                       </button>
                     </form>
                   )}
-                </InteractiveCard>
+                </div>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* 5. FOOTER */}
+      {/* Footer */}
       <footer className="footer-container">
         <div className="footer-inner">
           <div className="footer-top">
             <div className="footer-brand">
               <div className="footer-logo">
                 <span className="footer-logo-mark">&lt;AK /&gt;</span>
-                <span className="footer-logo-text">{profile.name}</span>
+                <span className="footer-logo-text">{PROFILE.name}</span>
               </div>
               <p className="footer-tagline">
-                Full Stack Developer &bull; Startup Co-founder &bull; Web &amp; Mobile Architect.
+                Full Stack Developer &bull; Startup Co-founder &bull; Web &amp; Mobile Engineer.
               </p>
               <div className="footer-status-badge">
-                <span className="footer-pulse-dot" />
-                <span>Available for high-impact projects</span>
+                <span className="footer-pulse-dot" aria-hidden="true" />
+                <span>Available for new opportunities</span>
               </div>
             </div>
 
             <div className="footer-links-grid">
               <div className="footer-col">
-                <h4 className="footer-col-title">Navigation</h4>
+                <h3 className="footer-col-title">Navigation</h3>
                 <ul className="footer-nav-list">
-                  <li>
-                    <a href="#home" onClick={() => scrollTo("home")}>
-                      Home
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#about" onClick={() => scrollTo("about")}>
-                      About
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#projects" onClick={() => scrollTo("projects")}>
-                      Projects
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#skills" onClick={() => scrollTo("skills")}>
-                      Skills
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" onClick={() => scrollTo("contact")}>
-                      Contact
-                    </a>
-                  </li>
+                  {NAV_LINKS.map((link) => (
+                    <li key={link.id}>
+                      <a
+                        href={`#${link.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollTo(link.id);
+                        }}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div className="footer-col">
-                <h4 className="footer-col-title">Highlights</h4>
+                <h3 className="footer-col-title">Highlights</h3>
                 <ul className="footer-nav-list">
                   <li>
                     <a
@@ -1416,14 +1212,23 @@ export default function App() {
                       ip-based-location (npm)
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href="https://blog.anujkattel.com.np/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Tech Blog
+                    </a>
+                  </li>
                 </ul>
               </div>
 
               <div className="footer-col">
-                <h4 className="footer-col-title">Social</h4>
+                <h3 className="footer-col-title">Connect</h3>
                 <div className="footer-socials">
                   <a
-                    href={profile.github}
+                    href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="footer-social-btn"
@@ -1432,7 +1237,7 @@ export default function App() {
                     <FaGithub />
                   </a>
                   <a
-                    href={profile.linkedin}
+                    href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="footer-social-btn"
@@ -1441,7 +1246,7 @@ export default function App() {
                     <FaLinkedin />
                   </a>
                   <a
-                    href={profile.whatsapp}
+                    href={PROFILE.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="footer-social-btn"
@@ -1450,7 +1255,7 @@ export default function App() {
                     <FaWhatsapp />
                   </a>
                 </div>
-                <p className="footer-contact-direct">{profile.email}</p>
+                <p className="footer-contact-direct">{PROFILE.email}</p>
               </div>
             </div>
           </div>
@@ -1459,19 +1264,19 @@ export default function App() {
 
           <div className="footer-bottom">
             <p className="footer-copyright">
-              &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+              &copy; {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
             </p>
             <p className="footer-credits">
-              Built with <FaHeart className="footer-heart-icon" /> in{" "}
-              <strong>React &amp; Modern CSS</strong>
+              Built with <FaHeart className="footer-heart-icon" aria-hidden="true" /> in React
             </p>
             <button
+              type="button"
               onClick={() => scrollTo("home")}
               className="footer-back-to-top"
               aria-label="Back to top"
             >
               <span>Top</span>
-              <FaArrowUp />
+              <FaArrowUp aria-hidden="true" />
             </button>
           </div>
         </div>

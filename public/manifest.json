@@ -1,24 +1,17 @@
 {
   "name": "Anuj Kattel | Full Stack Developer",
   "short_name": "Anuj Kattel",
-  "description": "Full stack developer creating modern websites, scalable backend systems, and mobile applications.",
+  "description": "Portfolio of Anuj Kattel — Full Stack Developer creating scalable web platforms, backend systems, and mobile applications.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050507",
-  "theme_color": "#050507",
+  "background_color": "#0c0a09",
+  "theme_color": "#f97316",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "categories": ["portfolio", "development", "technology"],
