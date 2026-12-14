@@ -1,192 +1,273 @@
+
 <!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />
+
   <meta name="ezoic-site-verification" content="uNwdP36d8VgRzlchGgz7hLcvVt7VZ9" />
 
   <!-- ========== PRIMARY SEO ========== -->
+
   <title>Anuj Kattel — Full Stack Developer &amp; Software Engineer</title>
+
   <meta
     name="description"
     content="Portfolio of Anuj Kattel, Full Stack Developer &amp; Co-founder of ServeX in Nepal. Building scalable React, Node.js, TypeScript, and React Native applications."
   />
+
   <meta
     name="keywords"
     content="Anuj Kattel, Full Stack Developer, Software Engineer Nepal, React Developer, Node.js Developer, TypeScript, ServeX, ip-based-location, MERN Stack, React Native"
   />
+
   <meta name="author" content="Anuj Kattel" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
   <link rel="canonical" href="https://anujkattel.com.np/" />
 
+  <!-- ========== GOOGLE ANALYTICS 4 ========== -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7HDQ2M5GG"></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-K7HDQ2M5GG', {
+      send_page_view: true
+    });
+  </script>
+
   <!-- ========== FAVICON & MANIFEST ========== -->
+
   <link rel="icon" type="image/x-icon" href="/src/assets/favicon.ico" />
   <link rel="shortcut icon" href="/src/assets/favicon.ico" />
   <link rel="apple-touch-icon" href="/src/assets/profile.png" />
   <link rel="manifest" href="/manifest.json" />
 
   <!-- ========== OPEN GRAPH / SOCIAL ========== -->
+
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://anujkattel.com.np/" />
-  <meta property="og:title" content="Anuj Kattel — Full Stack Developer &amp; Software Engineer" />
+
+  <meta
+    property="og:title"
+    content="Anuj Kattel — Full Stack Developer &amp; Software Engineer"
+  />
+
   <meta
     property="og:description"
     content="Full Stack Engineer and Co-founder of ServeX building high-performance web platforms, Node.js APIs, and cross-platform mobile apps."
   />
+
   <meta property="og:image" content="https://anujkattel.com.np/og-image.png" />
   <meta property="og:site_name" content="Anuj Kattel" />
   <meta property="og:locale" content="en_US" />
 
   <!-- ========== TWITTER CARD ========== -->
+
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Anuj Kattel — Full Stack Developer &amp; Software Engineer" />
+
+  <meta
+    name="twitter:title"
+    content="Anuj Kattel — Full Stack Developer &amp; Software Engineer"
+  />
+
   <meta
     name="twitter:description"
     content="Full Stack Engineer and Co-founder of ServeX building React, Node.js, and React Native products."
   />
+
   <meta name="twitter:image" content="https://anujkattel.com.np/og-image.png" />
 
   <!-- ========== STRUCTURED DATA (JSON-LD) ========== -->
+
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://anujkattel.com.np/#website",
-          "url": "https://anujkattel.com.np/",
-          "name": "Anuj Kattel Portfolio",
-          "description": "Official portfolio of Anuj Kattel, Full Stack Developer and Co-founder of ServeX.",
-          "inLanguage": "en-US"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://anujkattel.com.np/#person",
-          "name": "Anuj Kattel",
-          "url": "https://anujkattel.com.np/",
-          "email": "mailto:anujkattel62@gmail.com",
-          "jobTitle": "Full Stack Developer & Co-founder",
-          "description": "Full Stack Engineer and startup co-founder specializing in React, Node.js, TypeScript, Express, MongoDB, PostgreSQL, and React Native.",
-          "knowsAbout": [
-            "React",
-            "Next.js",
-            "Node.js",
-            "TypeScript",
-            "Express.js",
-            "MongoDB",
-            "PostgreSQL",
-            "React Native",
-            "REST APIs"
-          ],
-          "sameAs": [
-            "https://github.com/anujsmit",
-            "https://linkedin.com/in/anujkattel",
-            "https://www.npmjs.com/package/ip-based-location"
-          ],
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Jhapa",
-            "addressCountry": "NP"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "name": "ServeX",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Android",
-          "url": "https://play.google.com/store/apps/details?id=com.laayo.servexapp&hl=en_IN",
-          "description": "On-demand marketplace platform connecting customers with vetted local service professionals across Nepal.",
-          "author": {
-            "@id": "https://anujkattel.com.np/#person"
-          }
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anujkattel.com.np/#website",
+        "url": "https://anujkattel.com.np/",
+        "name": "Anuj Kattel Portfolio",
+        "description": "Official portfolio of Anuj Kattel, Full Stack Developer and Co-founder of ServeX.",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://anujkattel.com.np/#person",
+        "name": "Anuj Kattel",
+        "url": "https://anujkattel.com.np/",
+        "email": "mailto:anujkattel62@gmail.com",
+        "jobTitle": "Full Stack Developer & Co-founder",
+        "description": "Full Stack Engineer and startup co-founder specializing in React, Node.js, TypeScript, Express, MongoDB, PostgreSQL, and React Native.",
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "Node.js",
+          "TypeScript",
+          "Express.js",
+          "MongoDB",
+          "PostgreSQL",
+          "React Native",
+          "REST APIs"
+        ],
+        "sameAs": [
+          "https://github.com/anujsmit",
+          "https://linkedin.com/in/anujkattel",
+          "https://www.npmjs.com/package/ip-based-location"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jhapa",
+          "addressCountry": "NP"
         }
-      ]
-    }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ServeX",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android",
+        "url": "https://play.google.com/store/apps/details?id=com.laayo.servexapp&hl=en_IN",
+        "description": "On-demand marketplace platform connecting customers with vetted local service professionals across Nepal.",
+        "author": {
+          "@id": "https://anujkattel.com.np/#person"
+        }
+      }
+    ]
+  }
   </script>
 
   <!-- ========== FONTS ========== -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet"
   />
 
   <!-- ========== SECURITY ========== -->
+
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin"
+  />
+
 </head>
 
 <body>
-  <!-- ========== NOSCRIPT FALLBACK (SEO & ACCESSIBILITY) ========== -->
+
+  <!-- ========== NOSCRIPT FALLBACK ========== -->
+
   <noscript>
     <div style="
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 2rem;
-        font-family: 'Inter', -apple-system, system-ui, sans-serif;
-        text-align: center;
-        background: #faf8f5;
-        color: #1a1715;
-      ">
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      text-align: center;
+      background: #faf8f5;
+      color: #1a1715;
+    ">
+
       <div style="max-width: 520px;">
-        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Anuj Kattel</h1>
-        <h2 style="font-size: 1.15rem; color: #f97316; margin-bottom: 1rem; font-weight: 600;">
+
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">
+          Anuj Kattel
+        </h1>
+
+        <h2 style="
+          font-size: 1.15rem;
+          color: #f97316;
+          margin-bottom: 1rem;
+          font-weight: 600;
+        ">
           Full Stack Developer &amp; Co-founder of ServeX
         </h2>
-        <p style="color: #6b635c; margin-bottom: 1.5rem; line-height: 1.65;">
-          Full Stack Engineer based in Jhapa, Nepal, building scalable React, Node.js,
-          TypeScript, and React Native applications.
+
+        <p style="
+          color: #6b635c;
+          margin-bottom: 1.5rem;
+          line-height: 1.65;
+        ">
+          Full Stack Engineer based in Jhapa, Nepal, building scalable React,
+          Node.js, TypeScript, and React Native applications.
         </p>
-        <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: center;">
+
+        <div style="
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          align-items: center;
+        ">
+
           <a href="mailto:anujkattel62@gmail.com" style="
-                display: inline-block;
-                padding: 0.75rem 2rem;
-                background: #f97316;
-                color: white;
-                border-radius: 8px;
-                text-decoration: none;
-                font-weight: 600;
-                width: 220px;
-              ">
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: #f97316;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            width: 220px;
+          ">
             Email: anujkattel62@gmail.com
           </a>
+
           <a href="https://linkedin.com/in/anujkattel" style="
-                display: inline-block;
-                padding: 0.75rem 2rem;
-                background: #0A66C2;
-                color: white;
-                border-radius: 8px;
-                text-decoration: none;
-                font-weight: 600;
-                width: 220px;
-              ">
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: #0A66C2;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            width: 220px;
+          ">
             LinkedIn
           </a>
+
           <a href="https://github.com/anujsmit" style="
-                display: inline-block;
-                padding: 0.75rem 2rem;
-                background: #1a1715;
-                color: white;
-                border-radius: 8px;
-                text-decoration: none;
-                font-weight: 600;
-                width: 220px;
-              ">
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: #1a1715;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            width: 220px;
+          ">
             GitHub
           </a>
+
         </div>
       </div>
     </div>
   </noscript>
 
+  <!-- ========== REACT APPLICATION ========== -->
+
   <div id="root"></div>
+
   <script type="module" src="/src/main.jsx"></script>
+
 </body>
 
 </html>
